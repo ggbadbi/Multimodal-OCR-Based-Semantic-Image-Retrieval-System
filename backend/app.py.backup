@@ -1,0 +1,301 @@
+import json, logging, traceback
+from flask import Flask, request, jsonify, Response, stream_with_context
+from flask_cors import CORS
+import pipeline as pl
+import medical_pipeline as med
+
+app = Flask(__name__)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger(__name__)
+
+
+def sse(d):
+    return f"data: {json.dumps(d)}\n\n"
+
+
+def stream_pipeline(image_bytes: bytes):
+    try:
+        # ── Stage 1: Preprocess ───────────────────────────────────────────────
+        yield sse({"stage": "preprocess", "msg": "Preprocessing image...", "progress": 5})
+        gray, _ = pl.preprocess(image_bytes)
+        yield sse({"stage": "preprocess_done",
+                   "msg": f"Ready: {gray.shape[1]}×{gray.shape[0]}", "progress": 12})
+
+        # ── Stage 2: OCR (Ollama Vision primary) ──────────────────────────────
+        vision_model = pl._ollama_vision_model or "detecting..."
+        yield sse({"stage": "ocr",
+                   "msg": f"Ollama Vision reading image ({vision_model})...", "progress": 18})
+
+        raw_text = ""
+
+        if pl._ollama_alive():
+            raw_text = pl._safe_str(pl._ollama_vision_ocr(image_bytes))
+            log.info(f"Ollama vision: {len(raw_text)} chars")
+
+        if not raw_text or sum(1 for c in raw_text if c.isalpha()) < 2:
+            yield sse({"stage": "ocr",
+                       "msg": "Ollama returned nothing — EasyOCR fallback...", "progress": 35})
+            raw_text = pl._safe_str(pl._easyocr_region(gray))
+
+        if not raw_text or sum(1 for c in raw_text if c.isalpha()) < 2:
+            yield sse({"stage": "ocr",
+                       "msg": "EasyOCR failed — TrOCR fallback...", "progress": 42})
+            raw_text = pl._safe_str(pl._trocr_on_region(gray))
+
+        if not raw_text or sum(1 for c in raw_text if c.isalpha()) < 2:
+            yield sse({"stage": "ocr",
+                       "msg": "TrOCR failed — Tesseract last resort...", "progress": 48})
+            raw_text = pl._safe_str(pl._tesseract_on_region(gray))
+
+        if not raw_text.strip():
+            yield sse({"stage": "error",
+                       "msg": "No text detected in this image", "progress": 100})
+            return
+
+        # ── Refusal/description detection ────────────────────────────────────────
+        # If vision LLM returned an apology OR described the image instead of
+        # transcribing it (e.g. '"APPLE" (in large letters)' repeated), fall back.
+        import re as _re
+        _REFUSALS = ("i'm sorry", "i am sorry", "i can't", "i cannot",
+                     "i'm unable", "not possible for me", "i apologize",
+                     "as an ai", "as a language model", "please provide",
+                     "the image appears to be", "it's not possible",
+                     "the handwriting is", "making it difficult")
+        _DESC_PHRASES = ("(in large letters)", "(in small letters)", "(in the smallest",
+                         "(in bold", "(in italic", "displayed in", "in the image",
+                         "on the image", "(in a ", "(in the ")
+        raw_lower = raw_text.lower()
+        desc_hits = sum(1 for p in _DESC_PHRASES if p in raw_lower)
+        is_refusal = any(r in raw_lower for r in _REFUSALS)
+        is_description = desc_hits >= 2
+
+        if is_description:
+            # Try to extract the actual word(s) from the description pattern
+            quoted = _re.findall(r'"([^"]{1,40})"', raw_text)
+            unique_quoted = list(dict.fromkeys(quoted))
+            if unique_quoted:
+                raw_text = " ".join(unique_quoted[:3])
+                yield sse({"stage": "ocr", "msg": f"Extracted from description: {raw_text}", "progress": 48})
+            else:
+                is_refusal = True  # treat as failure
+
+        if is_refusal:
+            yield sse({"stage": "ocr",
+                       "msg": "Vision model refused — Tesseract fallback...", "progress": 48})
+            raw_text = pl._safe_str(pl._tesseract_on_region(gray))
+            if not raw_text.strip():
+                yield sse({"stage": "error",
+                           "msg": "No text detected in this image", "progress": 100})
+                return
+
+        # Fix hallucinated repetitions before classification
+        raw_text = pl._dedupe_hallucination(raw_text)
+
+        wc = len(raw_text.split())
+        lc = len([l for l in raw_text.splitlines() if l.strip()])
+        yield sse({"stage": "ocr_done",
+                   "msg": f"OCR complete: {wc} words, {lc} lines",
+                   "progress": 52,
+                   "raw_text": raw_text[:800]})
+
+        # ── Stage 3: Classify content type ────────────────────────────────────
+        content_type = pl.classify_content(raw_text)
+        type_labels  = {
+            "single_word":  "Single word detected → generating images",
+            "short_phrase": f"Short phrase detected ({wc} words) → generating images",
+            "paragraph":    f"Paragraph/document detected ({wc} words, {lc} lines) → transcribing",
+            "mixed":        "Mixed content with math detected → processing",
+        }
+        yield sse({"stage": "classify",
+                   "msg": type_labels.get(content_type, content_type),
+                   "content_type": content_type,
+                   "progress": 58})
+
+        # ── Stage 4a: Word or Short Phrase ────────────────────────────────────
+        if content_type in ("single_word", "short_phrase"):
+            text_model = pl._ollama_text_model or "rule-based"
+            yield sse({"stage": "word_clean",
+                       "msg": f"LLM correcting OCR errors ({text_model})...", "progress": 62})
+
+            phrase_info = pl.clean_word_phrase(raw_text, content_type)
+            word        = phrase_info["word"]
+
+            yield sse({"stage": "word_clean_done",
+                       "msg": f"Detected: {word} (confidence {phrase_info['confidence']}%)",
+                       "progress": 68})
+
+            yield sse({"stage": "generate",
+                       "msg": f"Generating images for '{word}'...", "progress": 74})
+
+            obj, txt, src = pl.generate_images(word)
+
+            yield sse({"stage": "generate_done",
+                       "msg": f"Images ready — source: {src}", "progress": 94})
+
+            yield sse({"stage": "complete", "progress": 100, "result": {
+                "type":         content_type,
+                "text":         phrase_info["cleaned_text"],
+                "raw_ocr":      raw_text,
+                "word":         word,
+                "object_image": obj,
+                "text_image":   txt,
+                "image_source": src,
+                "confidence":   phrase_info["confidence"],
+                "sd_used":      pl.sd_ready() and src == "stable_diffusion",
+            }})
+            return
+
+        # ── Stage 4b: Math / Mixed ────────────────────────────────────────────
+        if content_type == "mixed":
+            yield sse({"stage": "math",
+                       "msg": "Math detected — running Pix2Tex for LaTeX...", "progress": 62})
+
+            content_blocks = []
+            math_lines  = []
+            text_lines  = []
+            for line in raw_text.splitlines():
+                if pl.detect_math(line):
+                    math_lines.append(line)
+                elif line.strip():
+                    text_lines.append(line)
+
+            if text_lines:
+                cleaned_text = pl.clean_text("\n".join(text_lines))
+                content_blocks.append({"type": "text", "value": cleaned_text})
+
+            for mline in math_lines:
+                latex = ""
+                regions = pl.detect_layout_regions(gray)
+                for region in regions:
+                    latex = pl._pix2tex_on_region(region["crop"])
+                    if latex:
+                        break
+                content_blocks.append({"type": "math", "value": latex if latex else mline})
+
+            full_text = "\n".join(b["value"] for b in content_blocks)
+            yield sse({"stage": "complete", "progress": 100, "result": {
+                "type":    "mixed",
+                "content": content_blocks,
+                "text":    full_text,
+                "raw_ocr": raw_text,
+                "confidence": 80,
+                "object_image": None, "text_image": None,
+                "word": None, "image_source": None, "sd_used": False,
+            }})
+            return
+
+        # ── Stage 4c: Paragraph ───────────────────────────────────────────────
+
+        # Check if this is a doctor's prescription
+        is_rx = False
+        try:
+            is_rx = rx.is_rx_image(image_bytes)
+        except Exception as _rx_e:
+            log.warning(f"RX detection error: {_rx_e}")
+
+        if is_rx:
+            yield sse({"stage": "clean",
+                       "msg": "💊 Prescription detected — extracting medicines...",
+                       "progress": 62})
+            rx_data = rx.process_prescription(image_bytes, gray, raw_text)
+            med_count = len(rx_data.get("medicines", []))
+            yield sse({"stage": "clean_done",
+                       "msg": f"{med_count} medicine(s) extracted",
+                       "progress": 95})
+            yield sse({"stage": "complete", "progress": 100, "result": rx_data})
+            return
+
+        # Regular paragraph — clean text
+        text_model = pl._ollama_text_model or "rule-based"
+        yield sse({"stage": "clean",
+                   "msg": f"LLM correcting OCR text ({text_model})...", "progress": 62})
+
+        cleaned = pl.clean_text(raw_text)
+
+        yield sse({"stage": "clean_done",
+                   "msg": f"Text ready: {len(cleaned)} characters — generating image...",
+                   "progress": 80})
+
+        # Generate a thematic image for the paragraph
+        yield sse({"stage": "generate",
+                   "msg": "Generating contextual image for paragraph...", "progress": 85})
+
+        para_img = None
+        img_src  = "none"
+        try:
+            para_img = rx.generate_paragraph_image(cleaned or raw_text)
+            if para_img:
+                img_src = "stable_diffusion" if pl.sd_ready() else "unsplash"
+        except Exception as _img_e:
+            log.warning(f"Paragraph image error: {_img_e}")
+
+        yield sse({"stage": "generate_done",
+                   "msg": f"Image ready — source: {img_src}", "progress": 95})
+
+        yield sse({"stage": "complete", "progress": 100, "result": {
+            "type":         "paragraph",
+            "text":         cleaned,
+            "raw_ocr":      raw_text,
+            "confidence":   75,
+            "object_image": para_img,
+            "text_image":   None,
+            "word":         None,
+            "image_source": img_src,
+            "sd_used":      pl.sd_ready() and img_src == "stable_diffusion",
+        }})
+
+    except Exception as e:
+        log.error(traceback.format_exc())
+        yield sse({"stage": "error", "msg": str(e), "progress": 100})
+
+
+@app.route("/api/process", methods=["POST"])
+def process():
+    if "image" not in request.files:
+        return jsonify({"error": "No image"}), 400
+    b = request.files["image"].read()
+    if len(b) > 30 * 1024 * 1024:
+        return jsonify({"error": "File too large"}), 413
+    return Response(
+        stream_with_context(stream_pipeline(b)),
+        mimetype="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}
+    )
+
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    import torch, requests as req
+    ollama_ok, models = False, []
+    try:
+        r = req.get("http://localhost:11434/api/tags", timeout=3)
+        if r.status_code == 200:
+            ollama_ok = True
+            models    = [m["name"] for m in r.json().get("models", [])]
+    except: pass
+
+    gpu_info = pl.get_gpu_info()
+
+    return jsonify({
+        "status":        "ok",
+        "trocr_loaded":  pl._trocr_model is not None,
+        "sd_ready":      pl.sd_ready(),
+        "ollama":        ollama_ok,
+        "ollama_models": models,
+        "ollama_vision_model": pl._ollama_vision_model,
+        "ollama_text_model":   pl._ollama_text_model,
+        "gpu":           gpu_info.get("available", False),
+        "gpu_name":      gpu_info.get("name"),
+        "gpu_total_gb":  gpu_info.get("total_gb"),
+        "gpu_used_gb":   gpu_info.get("used_gb"),
+        "gpu_free_gb":   gpu_info.get("free_gb"),
+    })
+
+
+if __name__ == "__main__":
+    print("=" * 55)
+    print("  WordVision — Ollama Vision + LLaMA3 + SD Pipeline")
+    print("  Gaurav · Kshitij · Ansh · Ayush · Mrunali")
+    print("=" * 55)
+    app.run(host="0.0.0.0", port=5000, debug=False, threaded=True)

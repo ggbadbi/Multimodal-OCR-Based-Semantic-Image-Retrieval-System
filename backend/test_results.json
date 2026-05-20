@@ -1,0 +1,354 @@
+{
+  "timestamp": "2026-05-12T13:02:22.999350+00:00",
+  "base_url": "http://localhost:5000",
+  "passed": 59,
+  "failed": 10,
+  "total": 69,
+  "results": [
+    {
+      "test": "health_status_200",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "test": "health_has_ollama",
+      "status": "PASS",
+      "detail": "ollama=True"
+    },
+    {
+      "test": "health_has_sd",
+      "status": "PASS",
+      "detail": "sd_ready=True"
+    },
+    {
+      "test": "health_has_gpu",
+      "status": "PASS",
+      "detail": "gpu=False name=None"
+    },
+    {
+      "test": "ollama_vision_model",
+      "status": "PASS",
+      "detail": "qwen2.5vl:7b"
+    },
+    {
+      "test": "ollama_text_model",
+      "status": "PASS",
+      "detail": "qwen2.5:14b"
+    },
+    {
+      "test": "metrics_status_200",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "test": "metrics_has_data",
+      "status": "PASS",
+      "detail": "summary or total key present"
+    },
+    {
+      "test": "metrics_per_class",
+      "status": "PASS",
+      "detail": "classes found: ['mixed', 'paragraph', 'prescription', 'short_phrase', 'single_word']"
+    },
+    {
+      "test": "metrics_post_1",
+      "status": "PASS",
+      "detail": "paragraph\u2192paragraph correct=True"
+    },
+    {
+      "test": "metrics_post_2",
+      "status": "PASS",
+      "detail": "single_word\u2192single_word correct=True"
+    },
+    {
+      "test": "metrics_post_3",
+      "status": "PASS",
+      "detail": "prescription\u2192prescription correct=True"
+    },
+    {
+      "test": "metrics_post_4",
+      "status": "PASS",
+      "detail": "paragraph\u2192prescription correct=False"
+    },
+    {
+      "test": "metrics_post_5",
+      "status": "PASS",
+      "detail": "single_word\u2192short_phrase correct=False"
+    },
+    {
+      "test": "metrics_post_6",
+      "status": "PASS",
+      "detail": "single_word\u2192single_word correct=True"
+    },
+    {
+      "test": "metrics_post_7",
+      "status": "PASS",
+      "detail": "short_phrase\u2192short_phrase correct=True"
+    },
+    {
+      "test": "metrics_post_8",
+      "status": "PASS",
+      "detail": "paragraph\u2192paragraph correct=True"
+    },
+    {
+      "test": "metrics_post_9",
+      "status": "PASS",
+      "detail": "mixed\u2192mixed correct=True"
+    },
+    {
+      "test": "metrics_post_10",
+      "status": "PASS",
+      "detail": "prescription\u2192prescription correct=True"
+    },
+    {
+      "test": "metrics_post_11",
+      "status": "PASS",
+      "detail": "single_word\u2192paragraph correct=False"
+    },
+    {
+      "test": "metrics_post_12",
+      "status": "PASS",
+      "detail": "short_phrase\u2192paragraph correct=False"
+    },
+    {
+      "test": "metrics_post_13",
+      "status": "PASS",
+      "detail": "mixed\u2192paragraph correct=False"
+    },
+    {
+      "test": "metrics_post_14",
+      "status": "PASS",
+      "detail": "prescription\u2192paragraph correct=False"
+    },
+    {
+      "test": "metrics_post_15",
+      "status": "PASS",
+      "detail": "paragraph\u2192paragraph correct=True"
+    },
+    {
+      "test": "metrics_post_16",
+      "status": "PASS",
+      "detail": "single_word\u2192single_word correct=True"
+    },
+    {
+      "test": "metrics_post_17",
+      "status": "PASS",
+      "detail": "short_phrase\u2192short_phrase correct=True"
+    },
+    {
+      "test": "metrics_post_18",
+      "status": "PASS",
+      "detail": "prescription\u2192prescription correct=True"
+    },
+    {
+      "test": "metrics_post_19",
+      "status": "PASS",
+      "detail": "mixed\u2192mixed correct=True"
+    },
+    {
+      "test": "metrics_post_20",
+      "status": "PASS",
+      "detail": "paragraph\u2192mixed correct=False"
+    },
+    {
+      "test": "feedback_ok",
+      "status": "PASS",
+      "detail": "paragraph\u2192paragraph"
+    },
+    {
+      "test": "feedback_ok",
+      "status": "PASS",
+      "detail": "single_word\u2192prescription"
+    },
+    {
+      "test": "feedback_validation_400",
+      "status": "PASS",
+      "detail": "missing 'actual' correctly rejected"
+    },
+    {
+      "test": "make_test_image",
+      "status": "FAIL",
+      "detail": "No module named 'PIL'"
+    },
+    {
+      "test": "pipeline_single_word_image_create",
+      "status": "FAIL",
+      "detail": "PIL failed"
+    },
+    {
+      "test": "make_test_image",
+      "status": "FAIL",
+      "detail": "No module named 'PIL'"
+    },
+    {
+      "test": "pipeline_short_phrase_image_create",
+      "status": "FAIL",
+      "detail": "PIL failed"
+    },
+    {
+      "test": "make_test_image",
+      "status": "FAIL",
+      "detail": "No module named 'PIL'"
+    },
+    {
+      "test": "pipeline_paragraph_image_create",
+      "status": "FAIL",
+      "detail": "PIL failed"
+    },
+    {
+      "test": "make_test_image",
+      "status": "FAIL",
+      "detail": "No module named 'PIL'"
+    },
+    {
+      "test": "pipeline_single_word_image_create",
+      "status": "FAIL",
+      "detail": "PIL failed"
+    },
+    {
+      "test": "make_test_image",
+      "status": "FAIL",
+      "detail": "No module named 'PIL'"
+    },
+    {
+      "test": "pipeline_prescription_image_create",
+      "status": "FAIL",
+      "detail": "PIL failed"
+    },
+    {
+      "test": "rx_unit_rx",
+      "status": "PASS",
+      "detail": "'Tab Paracetamol 500mg od x 5 days' \u2192 RX \u2713"
+    },
+    {
+      "test": "rx_unit_rx",
+      "status": "PASS",
+      "detail": "'Amoxicillin 250mg bd after food 7 days' \u2192 RX \u2713"
+    },
+    {
+      "test": "rx_unit_rx",
+      "status": "PASS",
+      "detail": "'1-0-1 Metformin 500mg with meals' \u2192 RX \u2713"
+    },
+    {
+      "test": "rx_unit_non",
+      "status": "PASS",
+      "detail": "'The quick brown fox jumps over the lazy dog' \u2192 not-rx \u2713"
+    },
+    {
+      "test": "rx_unit_non",
+      "status": "PASS",
+      "detail": "'Please find attached the quarterly report' \u2192 not-rx \u2713"
+    },
+    {
+      "test": "rx_unit_rx",
+      "status": "PASS",
+      "detail": "'Rx Prolox solution 1ml morning Mon/Thu 6 mont' \u2192 RX \u2713"
+    },
+    {
+      "test": "rx_unit_non",
+      "status": "PASS",
+      "detail": "'Gaurav \u2014 name on wall' \u2192 not-rx \u2713"
+    },
+    {
+      "test": "rx_unit_non",
+      "status": "PASS",
+      "detail": "'Dear Friend, I hope you are well' \u2192 not-rx \u2713"
+    },
+    {
+      "test": "classify_single_word",
+      "status": "PASS",
+      "detail": "'APPLE' \u2192 single_word"
+    },
+    {
+      "test": "classify_short_phrase",
+      "status": "PASS",
+      "detail": "'Hello World' \u2192 short_phrase"
+    },
+    {
+      "test": "classify_short_phrase",
+      "status": "PASS",
+      "detail": "'cat and dog' \u2192 short_phrase"
+    },
+    {
+      "test": "classify_paragraph",
+      "status": "PASS",
+      "detail": "'The river flows quietly through the valley in' \u2192 paragraph"
+    },
+    {
+      "test": "classify_mixed",
+      "status": "PASS",
+      "detail": "'Find x where 2 + 3 = x' \u2192 mixed"
+    },
+    {
+      "test": "classify_mixed",
+      "status": "PASS",
+      "detail": "'Solve: sin(x) = 0.5' \u2192 mixed"
+    },
+    {
+      "test": "classify_mixed",
+      "status": "PASS",
+      "detail": "'log(100) = 2' \u2192 mixed"
+    },
+    {
+      "test": "classify_mixed",
+      "status": "PASS",
+      "detail": "'2 + 2' \u2192 mixed"
+    },
+    {
+      "test": "classify_mixed",
+      "status": "PASS",
+      "detail": "'sqrt(144)' \u2192 mixed"
+    },
+    {
+      "test": "classify_single_word",
+      "status": "PASS",
+      "detail": "'Gaurav' \u2192 single_word"
+    },
+    {
+      "test": "classify_short_phrase",
+      "status": "PASS",
+      "detail": "'Shahrukh Khan' \u2192 short_phrase"
+    },
+    {
+      "test": "classify_paragraph",
+      "status": "PASS",
+      "detail": "'Dear Friend I hope you are well regards' \u2192 paragraph"
+    },
+    {
+      "test": "metrics_accuracy_correct",
+      "status": "PASS",
+      "detail": "total=82 correct=63 accuracy=76.8% \u2713"
+    },
+    {
+      "test": "metrics_class_single_word",
+      "status": "PASS",
+      "detail": "P=75.0%  R=88.2%  F1=81.1%  TP=15 FP=5 FN=2"
+    },
+    {
+      "test": "metrics_class_short_phrase",
+      "status": "PASS",
+      "detail": "P=75.0%  R=80.0%  F1=77.4%  TP=12 FP=4 FN=3"
+    },
+    {
+      "test": "metrics_class_paragraph",
+      "status": "PASS",
+      "detail": "P=70.0%  R=66.7%  F1=68.3%  TP=14 FP=6 FN=7"
+    },
+    {
+      "test": "metrics_class_prescription",
+      "status": "PASS",
+      "detail": "P=85.7%  R=75.0%  F1=80.0%  TP=12 FP=2 FN=4"
+    },
+    {
+      "test": "metrics_class_mixed",
+      "status": "PASS",
+      "detail": "P=83.3%  R=76.9%  F1=80.0%  TP=10 FP=2 FN=3"
+    },
+    {
+      "test": "metrics_confusion_matrix_diagonal",
+      "status": "PASS",
+      "detail": "diagonal sum=63 (should equal correct=63)"
+    }
+  ]
+}

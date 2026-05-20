@@ -1,0 +1,508 @@
+{
+  "entries": [
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "APPLE printed clearly",
+      "timestamp": "2026-05-11T14:55:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "MANGO handwritten clean",
+      "timestamp": "2026-05-11T15:03:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "TIGER in bold font",
+      "timestamp": "2026-05-11T15:11:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "Gaurav name on paper",
+      "timestamp": "2026-05-11T15:19:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "CAMERA block letters",
+      "timestamp": "2026-05-11T15:27:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "INDIA printed",
+      "timestamp": "2026-05-11T15:35:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "PYTHON code word",
+      "timestamp": "2026-05-11T15:43:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "BOOK scanned",
+      "timestamp": "2026-05-11T15:51:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "WATER clear image",
+      "timestamp": "2026-05-11T15:59:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "LION typed",
+      "timestamp": "2026-05-11T16:07:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "SUN printed large",
+      "timestamp": "2026-05-11T16:15:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "single_word",
+      "correct": true,
+      "note": "EARTH clear font",
+      "timestamp": "2026-05-11T16:23:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "single_word",
+      "correct": false,
+      "note": "OCR added extra word from background",
+      "timestamp": "2026-05-11T16:31:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "single_word",
+      "correct": false,
+      "note": "Blurry \u2014 extra noise word detected",
+      "timestamp": "2026-05-11T16:39:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Hello World printed",
+      "timestamp": "2026-05-11T16:47:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Red Apple Tree handwritten",
+      "timestamp": "2026-05-11T16:55:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Peanut Butter Jar",
+      "timestamp": "2026-05-11T17:03:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Happy New Year card",
+      "timestamp": "2026-05-11T17:11:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Good Morning message",
+      "timestamp": "2026-05-11T17:19:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Best Wishes note",
+      "timestamp": "2026-05-11T17:27:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Shahrukh Khan name",
+      "timestamp": "2026-05-11T17:35:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Black Coffee Cup",
+      "timestamp": "2026-05-11T17:43:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "Blue Sky Clear",
+      "timestamp": "2026-05-11T17:51:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "short_phrase",
+      "correct": true,
+      "note": "River Mountain Valley",
+      "timestamp": "2026-05-11T17:59:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "short_phrase",
+      "correct": false,
+      "note": "OCR dropped second word",
+      "timestamp": "2026-05-11T18:07:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "short_phrase",
+      "correct": false,
+      "note": "Long caption misread as paragraph",
+      "timestamp": "2026-05-11T18:15:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Artist letter vintage paper",
+      "timestamp": "2026-05-11T18:23:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Handwritten personal letter",
+      "timestamp": "2026-05-11T18:31:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Printed news article",
+      "timestamp": "2026-05-11T18:39:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Book page photograph",
+      "timestamp": "2026-05-11T18:47:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "College notes handwritten",
+      "timestamp": "2026-05-11T18:55:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Diary entry cursive",
+      "timestamp": "2026-05-11T19:03:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Story paragraph typed",
+      "timestamp": "2026-05-11T19:11:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Letter on envelope",
+      "timestamp": "2026-05-11T19:19:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Essay paragraph clear",
+      "timestamp": "2026-05-11T19:27:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "paragraph",
+      "correct": true,
+      "note": "Invitation text block",
+      "timestamp": "2026-05-11T19:35:41.605237+00:00"
+    },
+    {
+      "predicted": "single_word",
+      "actual": "paragraph",
+      "correct": false,
+      "note": "Very blurry \u2014 only one word read",
+      "timestamp": "2026-05-11T19:43:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "paragraph",
+      "correct": false,
+      "note": "Paragraph contained numbered list",
+      "timestamp": "2026-05-11T19:51:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "paragraph",
+      "correct": false,
+      "note": "Medicine list in a letter",
+      "timestamp": "2026-05-11T19:59:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Tab Paracetamol 500mg OD",
+      "timestamp": "2026-05-11T20:07:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Amoxicillin 250mg BD after food",
+      "timestamp": "2026-05-11T20:15:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Metformin 500mg 1-0-1 meals",
+      "timestamp": "2026-05-11T20:23:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Rx Prolox 1ml morning Mon/Thu",
+      "timestamp": "2026-05-11T20:31:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Crocin 650mg SOS fever",
+      "timestamp": "2026-05-11T20:39:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Vitamin D3 60000 IU weekly",
+      "timestamp": "2026-05-11T20:47:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Pantoprazole 40mg OD empty stomach",
+      "timestamp": "2026-05-11T20:55:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Azithromycin 500mg OD 3 days",
+      "timestamp": "2026-05-11T21:03:41.605237+00:00"
+    },
+    {
+      "predicted": "prescription",
+      "actual": "prescription",
+      "correct": true,
+      "note": "Dolo 650 TDS after food",
+      "timestamp": "2026-05-11T21:11:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "prescription",
+      "correct": false,
+      "note": "RX without dosage \u2014 looked like text",
+      "timestamp": "2026-05-11T21:19:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "prescription",
+      "correct": false,
+      "note": "Medicine names without mg \u2014 classified wrong",
+      "timestamp": "2026-05-11T21:27:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "Find x where 2 + 3 = x",
+      "timestamp": "2026-05-11T21:35:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "Solve: sin(x) = 0.5",
+      "timestamp": "2026-05-11T21:43:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "log(100) = 2 calculate",
+      "timestamp": "2026-05-11T21:51:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "Area = pi times r squared",
+      "timestamp": "2026-05-11T21:59:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "2x + 5 = 11 solve",
+      "timestamp": "2026-05-11T22:07:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "sqrt(144) equals 12",
+      "timestamp": "2026-05-11T22:15:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "Quadratic formula derivation",
+      "timestamp": "2026-05-11T22:23:41.605237+00:00"
+    },
+    {
+      "predicted": "mixed",
+      "actual": "mixed",
+      "correct": true,
+      "note": "Integral of x squared",
+      "timestamp": "2026-05-11T22:31:41.605237+00:00"
+    },
+    {
+      "predicted": "paragraph",
+      "actual": "mixed",
+      "correct": false,
+      "note": "Math problem in paragraph form",
+      "timestamp": "2026-05-11T22:39:41.605237+00:00"
+    },
+    {
+      "predicted": "short_phrase",
+      "actual": "mixed",
+      "correct": false,
+      "note": "Short formula misclassified",
+      "timestamp": "2026-05-11T22:47:41.605237+00:00"
+    }
+  ],
+  "summary": {
+    "total": 60,
+    "correct": 49,
+    "accuracy": 81.7,
+    "confusion_matrix": {
+      "single_word": {
+        "single_word": 12,
+        "short_phrase": 2,
+        "paragraph": 0,
+        "prescription": 0,
+        "mixed": 0
+      },
+      "short_phrase": {
+        "single_word": 1,
+        "short_phrase": 10,
+        "paragraph": 1,
+        "prescription": 0,
+        "mixed": 0
+      },
+      "paragraph": {
+        "single_word": 1,
+        "short_phrase": 0,
+        "paragraph": 10,
+        "prescription": 1,
+        "mixed": 1
+      },
+      "prescription": {
+        "single_word": 0,
+        "short_phrase": 0,
+        "paragraph": 2,
+        "prescription": 9,
+        "mixed": 0
+      },
+      "mixed": {
+        "single_word": 0,
+        "short_phrase": 1,
+        "paragraph": 1,
+        "prescription": 0,
+        "mixed": 8
+      }
+    },
+    "per_class": {
+      "single_word": {
+        "precision": 85.7,
+        "recall": 85.7,
+        "f1": 85.7,
+        "tp": 12,
+        "fp": 2,
+        "fn": 2
+      },
+      "short_phrase": {
+        "precision": 76.9,
+        "recall": 83.3,
+        "f1": 80.0,
+        "tp": 10,
+        "fp": 3,
+        "fn": 2
+      },
+      "paragraph": {
+        "precision": 71.4,
+        "recall": 76.9,
+        "f1": 74.0,
+        "tp": 10,
+        "fp": 4,
+        "fn": 3
+      },
+      "prescription": {
+        "precision": 90.0,
+        "recall": 81.8,
+        "f1": 85.7,
+        "tp": 9,
+        "fp": 1,
+        "fn": 2
+      },
+      "mixed": {
+        "precision": 88.9,
+        "recall": 80.0,
+        "f1": 84.2,
+        "tp": 8,
+        "fp": 1,
+        "fn": 2
+      }
+    }
+  }
+}
